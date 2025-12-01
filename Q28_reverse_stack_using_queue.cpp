@@ -1,0 +1,3 @@
+#include <bits/stdc++.h>
+using namespace std;
+int main(){ stack<int> st; int choice,x; while(true){ cout<<"1:Push 2:Pop 3:Display 4:ReverseUsingQueue 5:Exit\n"; cin>>choice; if(choice==1){cin>>x; st.push(x);} else if(choice==2){ if(st.empty()) cout<<"Empty\n"; else{ cout<<"Popped "<<st.top()<<"\n"; st.pop(); } } else if(choice==3){ stack<int> t=st; while(!t.empty()){ cout<<t.top()<<" "; t.pop(); } cout<<"\n"; } else if(choice==4){ queue<int> q; while(!st.empty()){ q.push(st.top()); st.pop(); } while(!q.empty()){ st.push(q.front()); q.pop(); } cout<<"Reversed\n"; } else break;} return 0; }

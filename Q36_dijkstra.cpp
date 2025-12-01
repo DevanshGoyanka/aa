@@ -1,0 +1,4 @@
+#include <bits/stdc++.h>
+using namespace std;
+void dijkstra(int n, vector<vector<pair<int,int>>>& adj, int src){ const int INF=1e9; vector<int> dist(n,INF); dist[src]=0; priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> pq; pq.push({0,src}); while(!pq.empty()){ auto [d,u]=pq.top(); pq.pop(); if(d>dist[u]) continue; for(auto [v,w]: adj[u]) if(dist[u]+w<dist[v]){ dist[v]=dist[u]+w; pq.push({dist[v],v}); } } for(int i=0;i<n;i++) cout<<i<<" -> "<<(dist[i]==INF?-1:dist[i])<<"\n"; }
+int main(){ int n,m; vector<vector<pair<int,int>>> adj; int choice; while(true){ cout<<"1:Read graph 2:Run Dijkstra 3:Exit\n"; cin>>choice; if(choice==1){ cin>>n>>m; adj.assign(n,{}); for(int i=0;i<m;i++){ int u,v,w; cin>>u>>v>>w; adj[u].push_back({v,w}); /* undirected? push back reverse if needed */ } cout<<"Graph read\n"; } else if(choice==2){ int src; cin>>src; dijkstra(n,adj,src); } else break;} return 0; }

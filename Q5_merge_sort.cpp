@@ -1,0 +1,5 @@
+#include <bits/stdc++.h>
+using namespace std;
+void mergev(vector<int>& a,int l,int m,int r){ int n1=m-l+1, n2=r-m; vector<int> L(n1), R(n2); for(int i=0;i<n1;i++) L[i]=a[l+i]; for(int j=0;j<n2;j++) R[j]=a[m+1+j]; int i=0,j=0,k=l; while(i<n1 && j<n2) a[k++] = (L[i]<=R[j] ? L[i++] : R[j++]); while(i<n1) a[k++]=L[i++]; while(j<n2) a[k++]=R[j++]; }
+void mergeSort(vector<int>& a,int l,int r){ if(l<r){ int m=(l+r)/2; mergeSort(a,l,m); mergeSort(a,m+1,r); mergev(a,l,m,r); } }
+int main(){ vector<int> a; int choice,n; while(true){ cout<<"1:Read 2:Sort 3:Display 4:Exit\n"; cin>>choice; if(choice==1){ cin>>n; a.resize(n); for(int i=0;i<n;i++) cin>>a[i]; } else if(choice==2){ if(!a.empty()) mergeSort(a,0,a.size()-1), cout<<"Sorted\n"; else cout<<"No data\n"; } else if(choice==3){ for(int v:a) cout<<v<<" "; cout<<"\n"; } else break; } return 0; }

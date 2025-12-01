@@ -1,0 +1,3 @@
+#include <bits/stdc++.h>
+using namespace std;
+int main(){ const int N=5; vector<int> cq(N); int front=-1,rear=-1,size=0; int choice; while(true){ cout<<"1:Enqueue 2:Dequeue 3:Display 4:Exit\n"; cin>>choice; if(choice==1){ int val; cin>>val; if(size==N) cout<<"Full\n"; else{ if(size==0) front=0; rear=(rear+1)%N; cq[rear]=val; size++; } } else if(choice==2){ if(size==0) cout<<"Empty\n"; else{ cout<<"Deleted "<<cq[front]<<"\n"; front=(front+1)%N; size--; if(size==0) front=rear=-1; } } else if(choice==3){ if(size==0) cout<<"Empty\n"; else{ for(int i=0;i<size;i++) cout<<cq[(front+i)%N]<<" "; cout<<"\n"; } } else break;} return 0; }
